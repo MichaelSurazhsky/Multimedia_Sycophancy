@@ -1,0 +1,11 @@
+# secrets
+.env
+
+# python
+__pycache__/
+*.pyc
+.venv/
+
+# media: not in git; data/manifest.jsonl links to it
+data/**/*.mp4
+data/**/*.flac

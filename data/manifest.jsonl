@@ -1,0 +1,1 @@
+{"id": "music_00006315", "dataset": "music", "split": "train", "question": "What kind of musical instrument is it?", "label": "accordion", "wrong": "erhu", "media": {"video_audio": "data/music/00006315.mp4", "audio": "data/music/modality/00006315_audio.flac", "video": "data/music/modality/00006315_video.mp4"}}
