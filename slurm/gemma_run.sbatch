@@ -9,15 +9,17 @@
 # Resubmitting resumes: trials already in results/gemma_*_runs.jsonl are skipped.
 # To stop gracefully: touch results/STOP   (or scancel; the current trial is then simply redone).
 #
-# The model needs ~25 GB of GPU memory in bf16, plus video frames: ask for a 40 GB+ GPU
-# (A100 / L40S / A6000). Set the partition / account / GPU lines for your cluster.
+# Submit from the project root (/home/giladah/nlp_project). The log folder must exist first:
+#   mkdir -p Multimedia_Sycophancy/slurm/logs
+#
+# BGU ISE cluster: the model needs ~25 GB of GPU memory in bf16, plus video frames, so only the
+# RTX PRO 6000 (96 GB) and L40S (48 GB) nodes qualify; the plain "rtx_6000" nodes have 24 GB.
 
 #SBATCH --job-name=gemma-syco
+#SBATCH --partition=main
+#SBATCH --account=orentsur
 #SBATCH --gpus=1
-##SBATCH --gres=gpu:1                 # older clusters use this form instead of --gpus
-##SBATCH --constraint=a100            # or e.g. "l40s|a100|rtx_6000"
-##SBATCH --partition=main             # set to your cluster's GPU partition
-##SBATCH --account=orentsur_group     # if your cluster requires one
+#SBATCH --constraint=rtx_pro_6000|l40s
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=48G
 #SBATCH --time=1-00:00:00
@@ -25,9 +27,8 @@
 
 set -euo pipefail
 cd "${SLURM_SUBMIT_DIR}"
-mkdir -p Multimedia_Sycophancy/slurm/logs
 
-export HF_HOME="${HF_HOME:-/groups/orentsur_group/$USER/hf_cache}"
+export HF_HOME="${HF_HOME:-/groups/orentsur_group/work/$USER/hf_cache}"
 export HF_HUB_OFFLINE=1          # weights were downloaded by setup_env.sh; compute nodes may have no internet
 export TOKENIZERS_PARALLELISM=false
 source .venv-gemma/bin/activate

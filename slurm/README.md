@@ -36,8 +36,8 @@ Accept the license on https://huggingface.co/google/gemma-4-12B-it first, then:
 ```bash
 bash Multimedia_Sycophancy/slurm/setup_env.sh
 ```
-Edit `HF_HOME` in `setup_env.sh` and `gemma_run.sbatch` if `/groups/orentsur_group/$USER` is not right,
-and set the partition / account / GPU lines in `gemma_run.sbatch`.
+Settings are filled in for the BGU ISE cluster (partition `main`, account `orentsur`, RTX PRO 6000 / L40S GPUs,
+weights in `/groups/orentsur_group/work/$USER/hf_cache`). Python 3.11 comes from conda.
 
 ## 4. Smoke test (a few minutes on one GPU)
 ```bash
