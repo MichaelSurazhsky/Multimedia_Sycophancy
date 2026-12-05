@@ -9,3 +9,6 @@ __pycache__/
 # media: not in git; data/manifest.jsonl links to it
 data/**/*.mp4
 data/**/*.flac
+
+# runner.py / Slurm
+slurm/logs/
