@@ -11,17 +11,21 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."                        # project root
 
 # Model weights are ~25 GB: keep the cache on the group storage, not in $HOME.
-export HF_HOME="${HF_HOME:-/groups/orentsur_group/work/$USER/hf_cache}"
+export HF_HOME="${HF_HOME:-/groups/orentsur_group/$USER/hf_cache}"
 mkdir -p "$HF_HOME"
 
 # The system python is 3.9; current transformers needs >= 3.10. Get 3.11 from conda, then make a
 # plain venv from it (so jobs only need `source .venv-gemma/bin/activate`).
-CONDA_PY_ENV="/groups/orentsur_group/work/$USER/conda/py311"
+CONDA_PY_ENV="/groups/orentsur_group/$USER/conda/py311"
 if [ ! -x "$CONDA_PY_ENV/bin/python" ]; then
     module load anaconda
     conda create -y -p "$CONDA_PY_ENV" python=3.11
 fi
-"$CONDA_PY_ENV/bin/python" -m venv .venv-gemma
+# rebuild the venv if it was made with another python (e.g. the system 3.9)
+if [ -d .venv-gemma ] && ! .venv-gemma/bin/python -c 'import sys; sys.exit(sys.version_info[:2] != (3, 11))' 2>/dev/null; then
+    echo "removing .venv-gemma (not Python 3.11)"; rm -rf .venv-gemma
+fi
+[ -d .venv-gemma ] || "$CONDA_PY_ENV/bin/python" -m venv .venv-gemma
 source .venv-gemma/bin/activate
 pip install -U pip
 # CUDA 12.8 wheels: needed for the RTX PRO 6000 (Blackwell) nodes, fine on L40S too
@@ -29,7 +33,9 @@ pip install -U torch torchvision --index-url https://download.pytorch.org/whl/cu
 pip install -U transformers accelerate librosa pyyaml pydantic huggingface_hub
 
 # log in once (token stored under $HF_HOME), then download the weights so GPU jobs can run offline
-if [ -n "${HF_TOKEN:-}" ]; then
+if [ -f "$HF_HOME/token" ]; then
+    echo "already logged in to Hugging Face"
+elif [ -n "${HF_TOKEN:-}" ]; then
     hf auth login --token "$HF_TOKEN"
 else
     hf auth login

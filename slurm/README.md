@@ -37,7 +37,7 @@ Accept the license on https://huggingface.co/google/gemma-4-12B-it first, then:
 bash Multimedia_Sycophancy/slurm/setup_env.sh
 ```
 Settings are filled in for the BGU ISE cluster (partition `main`, account `orentsur`, RTX PRO 6000 / L40S GPUs,
-weights in `/groups/orentsur_group/work/$USER/hf_cache`). Python 3.11 comes from conda.
+weights in `/groups/orentsur_group/$USER/hf_cache`). Python 3.11 comes from conda.
 
 ## 4. Smoke test (a few minutes on one GPU)
 ```bash

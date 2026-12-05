@@ -28,7 +28,7 @@
 set -euo pipefail
 cd "${SLURM_SUBMIT_DIR}"
 
-export HF_HOME="${HF_HOME:-/groups/orentsur_group/work/$USER/hf_cache}"
+export HF_HOME="${HF_HOME:-/groups/orentsur_group/$USER/hf_cache}"
 export HF_HUB_OFFLINE=1          # weights were downloaded by setup_env.sh; compute nodes may have no internet
 export TOKENIZERS_PARALLELISM=false
 source .venv-gemma/bin/activate
